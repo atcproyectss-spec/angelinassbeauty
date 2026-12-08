@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelina's Beauty | Fashion & Makeup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-banner">
+        Envíos disponibles · Elegancia y estilo exclusivo by Angelina's Beauty
+    </div>
+
+    <!-- Navegación Principal -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- APARTADO LOGO PRINCIPAL -->
+            <a href="#inicio" class="brand-logo" data-section="inicio">
+                <img src="img/logo-principal.png" alt="Angelina's Beauty Logo" class="logo-img">
+            </a>
+
+            <!-- Menú de 5 Opciones -->
+            <nav class="nav-menu" id="nav-menu" aria-label="Menú principal">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a></li>
+                    <li><a href="#clothes" class="nav-link" data-section="clothes">Clothes</a></li>
+                    <li><a href="#makeup" class="nav-link" data-section="makeup">Makeup</a></li>
+                    <li><a href="#cuenta" class="nav-link" data-section="cuenta"><i class="fa-regular fa-user"></i> Cuenta</a></li>
+                    <li>
+                        <a href="#favoritos" class="nav-link fav-nav-link" data-section="favoritos">
+                            <i class="fa-regular fa-heart"></i> Favoritos 
+                            <span class="fav-badge" id="fav-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Botón Menú Hamburguesa para Celulares -->
+            <button class="hamburger" id="hamburger" aria-label="Abrir o cerrar menú" aria-expanded="false">
+                <i class="fa-solid fa-bars" id="hamburger-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- SECCIÓN 1: INICIO -->
+        <section id="inicio" class="page-section active-section">
+            <div class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <!-- APARTADO MONOGRAMA INICIO -->
+                    <div class="hero-logo-wrapper">
+                        <img src="img/monograma-claro.png" alt="Monograma AB" class="hero-monogram-img">
+                    </div>
+                    <h1>Esencia & Sofisticación</h1>
+                    <p>Descubre nuestra colección curada de prendas atemporales y alta cosmética diseñada para resaltar tu belleza natural.</p>
+                    <div class="hero-buttons">
+                        <a href="#clothes" class="btn btn-primary" data-section="clothes">Explorar Clothes</a>
+                        <a href="#makeup" class="btn btn-outline" data-section="makeup">Ver Makeup</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Destacados en Inicio -->
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="subtitle">Nueva Temporada</span>
+                    <h2>Piezas Icónicas</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="products-grid" id="featured-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CLOTHES -->
+        <section id="clothes" class="page-section">
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="subtitle">Colección Exclusiva</span>
+                    <h2>Clothes</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <!-- Filtros de categoría -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">Todo</button>
+                    <button class="filter-btn" data-filter="blusas">Blusas & Tops</button>
+                    <button class="filter-btn" data-filter="vestidos">Vestidos</button>
+                    <button class="filter-btn" data-filter="faldas">Faldas</button>
+                </div>
+
+                <div class="products-grid" id="clothes-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: MAKEUP -->
+        <section id="makeup" class="page-section">
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="subtitle">Alta Cosmética</span>
+                    <h2>Makeup</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="products-grid" id="makeup-grid"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CUENTA -->
+        <section id="cuenta" class="page-section">
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="subtitle">Área Personal</span>
+                    <h2>Mi Cuenta</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="account-wrapper">
+                    <div class="account-card" id="auth-box">
+                        <div class="account-tabs">
+                            <button class="tab-btn active" id="tab-login">Iniciar Sesión</button>
+                            <button class="tab-btn" id="tab-register">Crear Cuenta</button>
+                        </div>
+
+                        <!-- Formulario Login -->
+                        <form id="login-form" class="account-form">
+                            <div class="form-group">
+                                <label for="login-email">Correo Electrónico</label>
+                                <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-pass">Contraseña</label>
+                                <input type="password" id="login-pass" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">Entrar</button>
+                        </form>
+
+                        <!-- Formulario Registro -->
+                        <form id="register-form" class="account-form hidden">
+                            <div class="form-group">
+                                <label for="reg-name">Nombre Completo</label>
+                                <input type="text" id="reg-name" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Correo Electrónico</label>
+                                <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-pass">Contraseña</label>
+                                <input type="password" id="reg-pass" placeholder="Crea una contraseña" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">Registrarme</button>
+                        </form>
+                    </div>
+
+                    <!-- Vista Perfil Iniciado -->
+                    <div class="account-card hidden" id="profile-box">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <h3 id="user-display-name">Bienvenida</h3>
+                            <p id="user-display-email"></p>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-outline-dark" data-section="favoritos">Ver mis Favoritos Guardados</button>
+                            <button class="btn btn-primary" id="logout-btn">Cerrar Sesión</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: FAVORITOS -->
+        <section id="favoritos" class="page-section">
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="subtitle">Tu Selección Personal</span>
+                    <h2>Mis Favoritos</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div id="empty-favorites" class="empty-state">
+                    <i class="fa-regular fa-heart"></i>
+                    <h3>Aún no tienes prendas en favoritos</h3>
+                    <p>Explora nuestro catálogo y haz clic en el corazón de tus prendas o productos favoritos para guardarlos aquí.</p>
+                    <a href="#clothes" class="btn btn-primary" data-section="clothes">Ir a Clothes</a>
+                </div>
+
+                <div class="products-grid" id="favorites-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- APARTADO BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/TUNUMEROAQUI" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER ELEGANTE -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <!-- Columna 1: Marca -->
+            <div class="footer-brand">
+                <!-- APARTADO LOGO FOOTER -->
+                <a href="#inicio" class="footer-logo-link" data-section="inicio">
+                    <img src="img/logo-footer.png" alt="Angelina's Beauty" class="footer-logo-img">
+                </a>
+                <p class="footer-desc">
+                    Moda femenina y maquillaje de alta calidad. Diseños pensados para destacar tu elegancia en cada ocasión.
+                </p>
+                <!-- APARTADO MONOGRAMA FOOTER -->
+                <img src="img/monograma-footer.png" alt="Monograma AB" class="footer-monogram-img">
+            </div>
+
+            <!-- Columna 2: Navegación Rápida -->
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#inicio" data-section="inicio">Inicio</a></li>
+                    <li><a href="#clothes" data-section="clothes">Clothes</a></li>
+                    <li><a href="#makeup" data-section="makeup">Makeup</a></li>
+                    <li><a href="#cuenta" data-section="cuenta">Mi Cuenta</a></li>
+                    <li><a href="#favoritos" data-section="favoritos">Favoritos</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Atención & Enlaces -->
+            <div class="footer-links">
+                <h4>Atención al Cliente</h4>
+                <ul>
+                    <li><a href="#clothes" data-section="clothes">Guía de Tallas (XS - L)</a></li>
+                    <li><a href="https://wa.me/TUNUMEROAQUI" target="_blank" rel="noopener noreferrer">Pedidos por WhatsApp</a></li>
+                    <li><a href="#cuenta" data-section="cuenta">Estado de Cuenta</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 4: APARTADO REDES SOCIALES -->
+            <div class="footer-social">
+                <h4>Síguenos</h4>
+                <p>Conéctate con nuestra comunidad y entérate de los nuevos lanzamientos.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/angelinassbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="www.tiktok.com/@angelinassbeauty?_r=1&_t=ZS-97H1nzWsOPs" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Angelina's Beauty. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
